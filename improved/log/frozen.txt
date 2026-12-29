@@ -1,0 +1,80 @@
+Frozen note, study 1662, "COVID-19 and Implications for Automation" (Chernoff and Warman, NBER WP 27249, revised November 2020)
+Clock when written (from `date`): Tue Dec 29 06:14:51 PST 2026
+
+What I had seen of the result before writing this: nothing computed from ACS records. I saw the printed targets (Table 1, Table 2,
+text page 5), the posted index files, and the metadata of the Census API variables (code lists only). No weighted count of any kind.
+
+MAIN NUMBER
+Table 2 (printed page 18, PDF page 20), row Overall, column "Both >= 0.5": females 0.243, males 0.120. The weighted share of employed
+workers aged 18 to 65 whose occupation has both posted indexes (rti_0_1 and transrisk_0_1) at least 0.5.
+
+MATCH RULE (in the brief's words)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant
+or "no effect", it must round to the printed digits. Both conditions hold together. A number that rounds to the printed one but lies
+outside the 4 percent band is a miss. Both cells (female 0.243, male 0.120) must pass. Bands: 0.2333 to 0.2527 and 0.1152 to 0.1248.
+Wrong variant for this purpose: the diagnostic D1 below (unmatched occupations kept with a zero indicator). If D1 falls in a band, that
+cell must also round to the printed three decimals.
+Level: 6 on a match (indexes are the authors' processed scores; survey weights ready-made), 5 on a miss.
+
+INPUTS
+1. Posted by the authors (public Google Drive folder linked from Casey Warman's site,
+   https://drive.google.com/drive/folders/15okKOsQdmpCLumlzSkljEuFhiMOXQCHr):
+   ONETforACS2013_2017_RTI_Risk3_share.xlsx sha256 1f2672ee91a116bf2ff51181c28eb4b9603df3c03aba9baa9343241c60222cdc (464 rows, used)
+   ONET_SOC2010_share.xlsx sha256 35aaa33ef80b3bd01246befe57a8bf98df5b8ddfcd4db3aeb74e5aac05170bd6 (not used for the main number)
+   ReadMe_Comments.txt sha256 8953da67a48dbac9bb8a2336c8d9ce9676e6203132ee779b31080b26cace341a
+2. ACS 2013 to 2017, 5-year PUMS person records, Census Bureau public release (the records IPUMS-USA builds its 2013-2017 ACS 5-year
+   sample from). Preferred: the API tabulation (api.census.gov/data/2017/acs/acs5/pums). Found at 06:13 that the API redirects every
+   request, even for aggregate tables, to "Missing Key": a key is needed, which the brief rules out. Fallback: the public files at
+   https://www2.census.gov/programs-surveys/acs/data/pums/2017/5-Year/ (csv_pus.zip, 2,507,621,863 bytes, all states; or one
+   csv_pXX.zip per state). Release: the 2017 5-year PUMS as posted there (no vintages). Either source gives the same records and weights.
+   Why the 5-year file and not five 1-year files: Table 1 counts (retail salespersons 3,160,827) are at the scale of one year's
+   employment, which is what the 5-year weights give; stacked 1-year weights would give about five times that.
+
+STEPS AND CHOICES
+- Occupation: PUMS OCCP (label "Occupation recode based on 2010 OCC codes"), read as an integer, matched one to one to the posted column
+  `occ`. All 464 posted codes exist in the OCCP code list. The OCCP list has 10 civilian codes absent from the posted file
+  (2060, 2760, 3730, 4650, 4965, 5030, 5165, 5420, 7855, 9150, all "all other" residual groups) plus military codes 98xx and 0009/9920.
+  Frozen: persons in unmatched codes are dropped (they have no index; the readme says the posted codes were "constructed so that they
+  can be merged to the 2013 to 2017 American Community Survey", so the authors' indexed sample cannot include them). Reason: a mean
+  of an indicator built from the indexes is defined only where the indexes exist.
+- Employed: ESR in {1, 2} (civilian employed, at work or with a job but not at work). "employed workers" (printed page 5).
+- Military excluded: ESR 4 and 5 (Armed Forces) are outside the set above ("exclude workers ... in the military", page 5).
+- Unpaid family business excluded: COW 8 ("Working without pay in family business or farm") dropped (page 5).
+- Ages: AGEP from 18 to 65 inclusive ("between ages 18 and 65", page 5; Table 1 and 2 notes).
+- Weight: PWGTP (person weight; the same values as IPUMS PERWT).
+- Indicator: rti_0_1 >= 0.5 and transrisk_0_1 >= 0.5, on the posted values (three decimals). No posted value equals 0.500 for rti;
+  one occupation (4460, embalmers) has transrisk exactly 0.5 and rti 0.36, so ties cannot move the indicator.
+- Share: sum of PWGTP over persons with the indicator, divided by sum of PWGTP over all persons in the sample with a matched code,
+  separately for SEX = 2 (female) and SEX = 1 (male).
+- Not used: replicate weights (no standard errors are compared); PUMA to commuting zone weights (maps only).
+
+SIDE NUMBERS (same chain; a miss here keeps the level if the main number matches)
+- Table 2 Overall, other cells: female automation 0.451, transmission 0.562, both >= 0.4 0.551, both < 0.5 0.191; male 0.444, 0.456,
+  0.422, 0.434 (means of the indexes and shares, same sample and weight; "both < 0.5" means both indexes below 0.5).
+- Text page 5: high risk "around 17.9%" of employed (both sexes); low risk "a little less than 32%".
+- Table 1 worker counts of the occupations it lists (printed page 17): weighted counts, same sample. Occupations are found by the
+  posted title; the names and printed counts live in test/ only.
+- Table 2 rows High school or less / Post-secondary < BA / BA or higher (SCHL <= 17 / 18 to 20 / 21 to 24, footnote 18), column
+  Both >= 0.5: female 0.315 / 0.316 / 0.119, male 0.118 / 0.161 / 0.083. Age 18 to 49 / 50 to 65: female 0.248 / 0.234, male 0.131 / 0.096.
+- Table 2 Non-medical row (footnote 15: SOC major groups 29 and 31 removed, read from posted occsoc), Both >= 0.5: female 0.252, male 0.119.
+- Not done: the pay rows (0.298 and 0.149 for low pay). They need state medians of an earnings measure the paper does not define
+  (annual or hourly, which workers enter the median), so they need person records and choices that decide the number.
+- Unweighted occupation shares (page 5): 15.3% high, 46.3% automation >= 0.5, 34.3% transmission >= 0.5, 34.7% low: from the posted
+  file alone, a check of the input only.
+
+DIAGNOSTICS, reported only after the result
+- D1: persons in unmatched civilian codes kept in the denominator with indicator 0.
+- D2: persons in unmatched civilian codes counted as high risk (what a Stata comparison with missing values would give).
+- D3: armed forces kept (ESR 4, 5).
+
+TESTS THAT MUST FAIL (planted errors, each must break at least one check of Table 1 counts or the main number)
+- T1 unweighted counts instead of PWGTP.
+- T2 no age filter.
+- T3 wrong merge key (posted indexes shifted by one row before the merge).
+- T4 the cut-off applied to one index only (rti_0_1 >= 0.5).
+
+Added Tue Dec 29 06:16:24 PST 2026 (after the smoke test on the Vermont file, before any national result): the posted xlsx stores each index as the
+single-precision value of a three-decimal number (0.899 reads 0.8989999890327454). 0.5 is exact in single precision, so ">= 0.5"
+is unaffected. No choice above changes.
+
+Added Tue Dec 29 08:05:17 PST 2026: the ACS records now come by the Census API tabulation route with a free key held by the project lead (read by the code at run time, never stored). Nothing else changes.

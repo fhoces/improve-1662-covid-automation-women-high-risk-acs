@@ -1,0 +1,55 @@
+FAILED	main	female_both05	ours 0.2388	printed 0.243	Table 2, Overall, Females, Both >=0.5 (printed page 18) (D1 0.2419 in band: must round to 0.243)
+FAILED	main	male_both05	ours 0.1152	printed 0.12	Table 2, Overall, Males, Both >=0.5 (printed page 18) (D1 0.1198 in band: must round to 0.120)
+PASSED	side	female_automation	ours 0.4452	printed 0.451	Table 2, Overall, Females, Automation
+PASSED	side	female_transmission	ours 0.5619	printed 0.562	Table 2, Overall, Females, Transmission Risk
+PASSED	side	female_both04	ours 0.5380	printed 0.551	Table 2, Overall, Females, Both >=0.4
+PASSED	side	female_bothlt05	ours 0.1977	printed 0.191	Table 2, Overall, Females, Both <0.5
+PASSED	side	male_automation	ours 0.4366	printed 0.444	Table 2, Overall, Males, Automation
+PASSED	side	male_transmission	ours 0.4563	printed 0.456	Table 2, Overall, Males, Transmission Risk
+PASSED	side	male_both04	ours 0.4140	printed 0.422	Table 2, Overall, Males, Both >=0.4
+PASSED	side	male_bothlt05	ours 0.4445	printed 0.434	Table 2, Overall, Males, Both <0.5
+PASSED	side	all_both05	ours 0.1749	printed 0.179	text page 5, "around 17.9%"
+FAILED	side_below	all_bothlt05	ours 0.3253	printed 0.32	text page 5, "a little less than 32%" (must be below 0.32 and within 4 percent)
+PASSED	side	female_both05_nonmedical	ours 0.2475	printed 0.252	Table 2, Non-medical
+FAILED	side	male_both05_nonmedical	ours 0.1136	printed 0.119	Table 2, Non-medical
+PASSED	side	female_both05_hs_or_less	ours 0.3168	printed 0.315	Table 2, High school or less
+PASSED	side	male_both05_hs_or_less	ours 0.1147	printed 0.118	Table 2, High school or less
+PASSED	side	female_both05_postsec_lt_ba	ours 0.3135	printed 0.316	Table 2, Post-secondary < BA
+PASSED	side	male_both05_postsec_lt_ba	ours 0.1546	printed 0.161	Table 2, Post-secondary < BA
+PASSED	side	female_both05_ba_plus	ours 0.1148	printed 0.119	Table 2, BA or higher
+FAILED	side	male_both05_ba_plus	ours 0.0795	printed 0.083	Table 2, BA or higher
+PASSED	side	female_both05_age18to49	ours 0.2411	printed 0.248	Table 2, Age 18 to 49
+PASSED	side	male_both05_age18to49	ours 0.1264	printed 0.131	Table 2, Age 18 to 49
+PASSED	side	female_both05_age50to65	ours 0.2345	printed 0.234	Table 2, Age 50 to 65
+PASSED	side	male_both05_age50to65	ours 0.0942	printed 0.096	Table 2, Age 50 to 65
+FAILED	table1	Tire builders	ours 713	printed 14,534	Table 1 (printed page 17)
+FAILED	table1	Motion picture projectionists	ours 175	printed 3,168	Table 1 (printed page 17)
+FAILED	table1	Medical transcriptionists	ours 2,223	printed 41,737	Table 1 (printed page 17)
+FAILED	table1	Telephone operators	ours 1,613	printed 36,585	Table 1 (printed page 17)
+FAILED	table1	Recreational therapists	ours 547	printed 11,396	Table 1 (printed page 17)
+FAILED	table1	Directors, religious activities and education	ours 3,352	printed 62,656	Table 1 (printed page 17)
+FAILED	table1	First-line supervisors of non-retail sales	ours 55,792	printed 1,150,933	Table 1 (printed page 17)
+FAILED	table1	Emergency management directors	ours 430	printed 9,370	Table 1 (printed page 17)
+FAILED	table1	Dental hygienists	ours 8,795	printed 174,532	Table 1 (printed page 17)
+FAILED	table1	Dentists	ours 7,601	printed 147,945	Table 1 (printed page 17)
+FAILED	table1	Respiratory therapists	ours 5,255	printed 107,360	Table 1 (printed page 17)
+FAILED	table1	Nurse anesthetists	ours 1,491	printed 28,517	Table 1 (printed page 17)
+FAILED	table1	Meter readers, utilities	ours 1,310	printed 26,820	Table 1 (printed page 17)
+FAILED	table1	Refuse and recyclable material collectors	ours 4,144	printed 92,911	Table 1 (printed page 17)
+FAILED	table1	Logging workers	ours 3,310	printed 60,294	Table 1 (printed page 17)
+FAILED	table1	Retail salespersons	ours 139,041	printed 3,160,827	Table 1 (printed page 17)
+FAILED	table1	Secretaries and administrative assistants	ours 160,665	printed 3,024,309	Table 1 (printed page 17)
+FAILED	table1	Cashiers	ours 127,753	printed 2,979,325	Table 1 (printed page 17)
+FAILED	table1	Stock clerks and order fillers	ours 66,958	printed 1,544,194	Table 1 (printed page 17)
+FAILED	table1	Personal care aides	ours 55,536	printed 1,255,453	Table 1 (printed page 17)
+FAILED	table1	Elementary and middle school teachers	ours 185,792	printed 3,479,855	Table 1 (printed page 17)
+FAILED	table1	Registered nurses	ours 148,088	printed 2,980,075	Table 1 (printed page 17)
+FAILED	table1	First-Line supervisors of retail sales workers	ours 136,321	printed 2,975,820	Table 1 (printed page 17)
+FAILED	table1	Customer service representatives	ours 114,624	printed 2,600,696	Table 1 (printed page 17)
+FAILED	table1	Janitors and building cleaners	ours 106,674	printed 2,343,953	Table 1 (printed page 17)
+FAILED	table1	Driver/sales workers and truck drivers	ours 149,879	printed 3,279,329	Table 1 (printed page 17)
+FAILED	table1	Accountants and auditors	ours 93,678	printed 1,864,126	Table 1 (printed page 17)
+FAILED	table1	Post-secondary teachers	ours 71,104	printed 1,366,250	Table 1 (printed page 17)
+FAILED	table1	Sales representatives, wholesale and manufacturing	ours 63,309	printed 1,302,196	Table 1 (printed page 17)
+FAILED	table1	Grounds maintenance workers	ours 50,792	printed 1,245,202	Table 1 (printed page 17)
+SUMMARY variant=T1_unweighted: main failed 2 of 2; Table 1 counts failed 30 of 30

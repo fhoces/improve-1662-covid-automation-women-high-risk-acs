@@ -1,0 +1,25 @@
+name	target	place	kind
+female_both05	0.243	Table 2, Overall, Females, Both >=0.5 (printed page 18)	main
+male_both05	0.120	Table 2, Overall, Males, Both >=0.5 (printed page 18)	main
+female_automation	0.451	Table 2, Overall, Females, Automation	side
+female_transmission	0.562	Table 2, Overall, Females, Transmission Risk	side
+female_both04	0.551	Table 2, Overall, Females, Both >=0.4	side
+female_bothlt05	0.191	Table 2, Overall, Females, Both <0.5	side
+male_automation	0.444	Table 2, Overall, Males, Automation	side
+male_transmission	0.456	Table 2, Overall, Males, Transmission Risk	side
+male_both04	0.422	Table 2, Overall, Males, Both >=0.4	side
+male_bothlt05	0.434	Table 2, Overall, Males, Both <0.5	side
+all_both05	0.179	text page 5, "around 17.9%"	side
+all_bothlt05	0.32	text page 5, "a little less than 32%" (must be below 0.32 and within 4 percent)	side_below
+female_both05_nonmedical	0.252	Table 2, Non-medical	side
+male_both05_nonmedical	0.119	Table 2, Non-medical	side
+female_both05_hs_or_less	0.315	Table 2, High school or less	side
+male_both05_hs_or_less	0.118	Table 2, High school or less	side
+female_both05_postsec_lt_ba	0.316	Table 2, Post-secondary < BA	side
+male_both05_postsec_lt_ba	0.161	Table 2, Post-secondary < BA	side
+female_both05_ba_plus	0.119	Table 2, BA or higher	side
+male_both05_ba_plus	0.083	Table 2, BA or higher	side
+female_both05_age18to49	0.248	Table 2, Age 18 to 49	side
+male_both05_age18to49	0.131	Table 2, Age 18 to 49	side
+female_both05_age50to65	0.234	Table 2, Age 50 to 65	side
+male_both05_age50to65	0.096	Table 2, Age 50 to 65	side

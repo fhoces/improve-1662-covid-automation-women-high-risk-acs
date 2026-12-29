@@ -1,0 +1,11 @@
+choice	option	place in the paper	decides the number?
+data	ACS 2013-2017 5-year PUMS, Census Bureau API tabulations (weighted and unweighted counts) (same records and weights as the IPUMS 5-year sample)	page 5; notes of Tables 1 and 2	no (same records)
+occupation key	PUMS OCCP = posted occ, one to one (all 464 posted codes exist)	page 5; readme of the posted files	no
+unmatched codes	10 civilian "all other" codes dropped (no index)	page 5 ("match the remaining occupation with fewer digits")	small; diagnostics D1 and D2
+employed	ESR 1, 2	page 5	no
+military	ESR 4, 5 excluded (frozen); the diagnostic D3 keeps armed-forces members who report a civilian occupation	page 5 ("exclude workers ... in the military")	yes, at the third decimal: frozen 0.2436 / 0.1206, D3 0.2435 / 0.1204
+unpaid family workers	COW 8 excluded	page 5	no
+ages	18 to 65 inclusive	page 5; notes of Tables 1 and 2	no
+weight	PWGTP	notes of Tables 1 and 2 ("weighted counts")	no
+cut-off	both indexes >= 0.5 on the posted values	page 5	no (ties checked)
+pay rows	not built (earnings measure for state medians not stated)	page 10	-
