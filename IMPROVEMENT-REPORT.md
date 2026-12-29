@@ -6,13 +6,13 @@
 | Authors | Alex W. Chernoff and Casey Warman, 2020 |
 | Version used | NBER Working Paper 27249, July 2020, revised November 2020, https://www.nber.org/papers/w27249 |
 | Census score before | 4 of 7: code not published (the authors posted their two occupation indexes, no code) |
-| Census score after | 5 of 7: the chain runs from public files and the main number misses under the rule fixed before the run; mark "our code, from the authors' indexes and the Census Bureau's public survey counts" |
+| Census score after | 6 of 7: the chain runs from the authors' posted indexes and public files; the frozen form misses the printed digits, and a form found after the miss gives them; marks "our code, from the authors' indexes and the Census Bureau's public survey counts" and "form chosen after the miss" |
 | Date | 29 December 2026 |
 | Done by | Opus, under the census project's improvement protocol |
 | Cost | 5.37 dollars at API list prices: 3.32 for the searches, the code and its checks and 2.05 for the second check and this repository |
 
 ## 1. Summary
-The authors posted their indexes of automation potential and viral transmission risk by occupation, but no code and no survey extract. This improvement adds code that joins the posted indexes to public counts of the 2013 to 2017 American Community Survey from the Census Bureau and computes Table 2 of the paper. The main number lands within 0.3 percent of the printed one but rounds to the next digit under the sample rule fixed before the run, so it is filed as a miss. A diagnostic run after the result, which keeps members of the armed forces who report a civilian occupation, gives the printed digits and all 30 printed worker counts of Table 1 exactly.
+The authors posted their indexes of automation potential and viral transmission risk by occupation, but no code and no survey extract. This improvement adds code that joins the posted indexes to public counts of the 2013 to 2017 American Community Survey from the Census Bureau and computes Table 2 of the paper. Under the sample rule fixed before the run, the main number lands within 0.3 percent of the printed one but rounds to the next digit: the frozen form misses. A form found after the miss, which keeps members of the armed forces who report a civilian occupation, gives the printed digits and all 30 printed worker counts of Table 1 exactly. Under the census project's rule for a form found after a miss that gives the printed main numbers, the study is filed at level 6, with the mark "form chosen after the miss" (ruling of the project lead, 29 December 2026). The miss of the frozen form stays on record.
 
 ## 2. What the authors published
 Two index files and a readme, in a public Google Drive folder linked from Casey Warman's web site (https://drive.google.com/drive/folders/15okKOsQdmpCLumlzSkljEuFhiMOXQCHr). One file gives the indexes by 6-digit SOC code, and the other gives them by the occupation codes of the 2013 to 2017 American Community Survey. The census project's searches of 25 December 2026 (GitHub, Zenodo, DataCite, Hugging Face, the NBER and Bank of Canada pages) found no code. The journal page (Applied Economics, 2023), the live NBER page and the July 2020 version refused the script and were not read. OSF and Harvard Dataverse also refused the searches.
@@ -35,8 +35,8 @@ The rule was fixed before any count was seen: within 4 percent and the same dire
 
 Four planted errors were run through the same checks: no weights, no age filter, indexes joined one row off, and the cut-off on one index only. Each fails, either by the 4 percent band of the main cells or by the Table 1 counts. A second run from a clean copy gave identical files.
 
-Diagnostics run after the result, not the result:
-- Keeping members of the armed forces who report a civilian occupation gives 0.2435 and 0.1204, and all 30 Table 1 counts equal to the person. The paper says that workers "in the military" are excluded. This reading suggests the exclusion worked through the military occupation codes, which have no index.
+Forms run after the result:
+- Keeping members of the armed forces who report a civilian occupation gives 0.2435 and 0.1204 (unrounded 0.24350 and 0.12043), which round to the printed 0.243 and 0.120, and all 30 Table 1 counts equal to the person. This form was chosen after the miss. It sets the level at 6 under the census project's rule for such forms; the frozen form above remains the result fixed in advance. The paper says that workers "in the military" are excluded. This reading suggests the exclusion worked through the military occupation codes, which have no index.
 - Ten residual "all other" occupation codes of the survey (0.7 percent of the weighted sample) have no index in the posted file. Counting them as not at risk gives 0.2419 and 0.1198. Counting them as at risk gives 0.2489 and 0.1262.
 
 ## 5. What it does not do
@@ -45,7 +45,7 @@ It does not rebuild the two indexes from O*NET. They are the authors' scores, ta
 ## 6. Choices the paper does not state
 - The occupation codes of the survey are joined one to one to the posted codes. All 464 posted codes exist in the survey.
 - The ten survey codes without an index are left out.
-- "In the military" is read as members of the armed forces (employment status codes 4 and 5). This is the choice that decides the third decimal (see section 4).
+- "In the military" is read as members of the armed forces (employment status codes 4 and 5). This is the frozen choice. It decides the third decimal; the form found after the miss keeps armed-forces members with a civilian occupation (see section 4).
 - Ages 18 to 65 are inclusive. The weight is the person weight. "High risk" means both indexes are at least 0.5, on the posted three-decimal values.
 The list with each place in the paper is in `out/choices.tsv`, and the note fixed before the run is in `log/frozen.txt`.
 
