@@ -6,7 +6,7 @@
 | Authors | Alex W. Chernoff and Casey Warman, 2020 |
 | Version used | NBER Working Paper 27249, July 2020, revised November 2020, https://www.nber.org/papers/w27249 |
 | Census score before | 3 of 6: code not published (the authors posted their two occupation indexes, no code) |
-| Census score after | 5 of 6: the chain runs from the authors' posted indexes and public files; the frozen form misses the printed digits, and a form found after the miss gives them; marks "our code, from the authors' indexes and the Census Bureau's public survey counts" and "form chosen after the miss" |
+| Census score after | 5 of 6: the chain runs from the authors' posted indexes and public files; the frozen form matches under the 10 percent match rule (notes of 29 and 30 December 2026 below); a form found afterwards also gives the printed digits; mark "our code, from the authors' indexes and the Census Bureau's public survey counts" |
 | Date | 29 December 2026 |
 | Done by | Opus, under the census project's improvement protocol |
 | Cost | 5.37 dollars at API list prices: 3.32 for the searches, the code and its checks and 2.05 for the second check and this repository |
@@ -69,3 +69,7 @@ Python 3 with pandas and openpyxl. From the folder `improved/`, put the posted f
 ## Note of 29 December 2026: the 10 percent match rule
 
 On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 5 of 6, does not change. Under this rule the frozen form, 0.2436 and 0.1206 against 0.243 and 0.120, matches on its own; as section 4 says, a wrong variant of the sample also falls inside the band. The level is 5 under either form.
+
+## Note of 30 December 2026: the mark "form chosen after the miss" dropped
+
+On 30 December 2026 the project lead dropped the mark "form chosen after the miss" for this study. Under the match rule in force since 29 December 2026 (within 10 percent of the printed number, same direction) the form fixed before the run matches on its own: 0.2436 and 0.1206 against the printed 0.243 and 0.120, both within 1 percent. The level rests on that form. The run found after the earlier miss, which keeps armed-forces members with a civilian occupation (0.2435 and 0.1204, the printed digits and all 30 counts of Table 1), stays on record as a diagnostic. The level, 5 of 6, does not change.

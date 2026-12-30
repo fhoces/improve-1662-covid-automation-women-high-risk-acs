@@ -11,7 +11,8 @@ materials and no input data.
 
 The census project files it at level 5 of 6. The form fixed before the run gives 0.2436 and 0.1206, within 1 percent of the printed
 values: a match under the census match rule since 29 December 2026 (within 10 percent), a miss under the earlier rule, which also asked for
-the printed digits. A form found after that miss (armed-forces members with a civilian occupation kept) gives the printed digits, with the mark "form chosen after the miss".
+the printed digits. The level rests on the form fixed before the run; since 30 December 2026 it carries no mark "form chosen after the miss". A run found after that
+miss (armed-forces members with a civilian occupation kept) gives the printed digits and stays on record as a diagnostic.
 
 ## Where to get the original materials
 
