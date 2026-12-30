@@ -9,7 +9,7 @@ census project, that joins the authors' posted occupation indexes to public coun
 computes Table 2 of the paper, with checks against the printed numbers. Everything is in `improved/`. It holds none of the authors'
 materials and no input data.
 
-The census project files it at level 6 of 7: the form fixed before the run misses the printed digits by one in the third decimal, and a form
+The census project files it at level 5 of 6: the form fixed before the run misses the printed digits by one in the third decimal, and a form
 found after the miss (armed-forces members with a civilian occupation kept) gives them, with the mark "form chosen after the miss".
 
 ## Where to get the original materials
