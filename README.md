@@ -9,8 +9,9 @@ census project, that joins the authors' posted occupation indexes to public coun
 computes Table 2 of the paper, with checks against the printed numbers. Everything is in `improved/`. It holds none of the authors'
 materials and no input data.
 
-The census project files it at level 5 of 6: the form fixed before the run misses the printed digits by one in the third decimal, and a form
-found after the miss (armed-forces members with a civilian occupation kept) gives them, with the mark "form chosen after the miss".
+The census project files it at level 5 of 6. The form fixed before the run gives 0.2436 and 0.1206, within 1 percent of the printed
+values: a match under the census match rule since 29 December 2026 (within 10 percent), a miss under the earlier rule, which also asked for
+the printed digits. A form found after that miss (armed-forces members with a civilian occupation kept) gives the printed digits, with the mark "form chosen after the miss".
 
 ## Where to get the original materials
 
